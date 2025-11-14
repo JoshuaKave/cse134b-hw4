@@ -286,12 +286,12 @@ fieldset legend{
   color: var(--color-moss, #4a7c59);
 }
 
-form:has(label) label{
+form label{
   display: flex;
   color: var(--color-soil, #3d2817);
 }
 
-form:has(input) input, form:has(textarea) textarea{
+form input, form textarea{
   font-family: var(--font-body, sans-serif);
   width: 100%;
   padding: 0.75rem;
@@ -300,12 +300,12 @@ form:has(input) input, form:has(textarea) textarea{
   transition: all 200ms;
 }
 
-form:has(input) input:focus, form:has(textarea) textarea:focus{
+form input:focus, form textarea:focus{
   border-color: var(--color-moss, #4a7c59);
   outline: none;
 }
 
-form:has(input) input:hover, form:has(textarea) textarea:hover{
+form input:hover, form textarea:hover{
   border-color: var(--color-bamboo, #7d8f69);
 }
 
