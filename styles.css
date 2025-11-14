@@ -291,6 +291,10 @@ form label{
   color: var(--color-soil, #3d2817);
 }
 
+form label span.required {
+    color:red;
+}
+
 form input, form textarea{
   font-family: var(--font-body, sans-serif);
   width: 100%;
@@ -307,6 +311,10 @@ form input:focus, form textarea:focus{
 
 form input:hover, form textarea:hover{
   border-color: var(--color-bamboo, #7d8f69);
+}
+
+form input:invalid{
+  border: 2px solid red;
 }
 
 project-summary {
