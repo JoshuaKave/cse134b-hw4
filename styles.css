@@ -268,6 +268,9 @@ article{
 form{
   margin: 0 auto;
   max-width:750px;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
 }
 
 fieldset:has(legend){
@@ -293,6 +296,10 @@ form label{
 
 form label span.required {
     color:red;
+}
+
+form output{
+  max-width: 100%;
 }
 
 form input, form textarea{
