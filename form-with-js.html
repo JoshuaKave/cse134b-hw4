@@ -5,13 +5,26 @@
         <meta charset="utf-8">
         <link rel="stylesheet" href="styles.css">
         <link rel="icon" href="images/favicon.ico">
+        <style>
+            .flash {
+                animation: flash-field 0.2s ease-in-out 2;
+            }
+
+            @keyframes flash-field {
+                0% { box-shadow: 0 0 0 0 rgba(255, 68, 51, 0.7); }
+                50% { box-shadow: 0 0 0 3px rgba(255, 68, 51, 0.3); }
+                100% { box-shadow: 0 0 0 0 rgba(255, 68, 51, 0); }
+            }
+        </style>
     </head>
     <body>
         <form action="https://www.httpbin.org/post" method="post" id="contact-form">
             <label for="name">Name<span class="required">*</span></label>
-            <input type="text" id="name" name="name" minlength="1" maxlength="75" required>
+            <input type="text" id="name" name="name" minlength="1" maxlength="75" pattern="^[\p{L}][\p{L} .'\-]*[\p{L}.]$" required>
             <label for="email">Email<span class="required">*</span></label>
             <input type="email" id="email" name="email" minlength="1" maxlength="254" required>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" minlength="1" maxlength="20" pattern="[0-9]" required>
             <label for="comments">Comments</label>
             <textarea id="comments" name="comments" maxlength="2000"></textarea>
             <input name="possible_bot" type="hidden" value="true">
@@ -19,47 +32,32 @@
             <output class="error-message" for="contact-form"></output>
             <output class="info-message" for="contact-form"></output>
         </form>
-    </body>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        <script>
+            let form = document.getElementById('contact-form');
+            let errorMessageOutput = form.querySelector('.error-message');
+            let infoMessageOutput = form.querySelector('.info-message');
+            let nameInput = document.getElementById('name');
+            let emailInput = document.getElementById('email');
 
-            const form = document.getElementById("contact-form");
-            const errorOutput = document.querySelector(".error-message");
-            const infoOutput  = document.querySelector(".info-message");
+            nameInput.addEventListener('input', validateNameInput);
+            emailInput.addEventListener('input', validateEmailInput);
 
-            const fields = [
-                document.getElementById("name"),
-                document.getElementById("email"),
-                
-            ];
-
-            fields.forEach(field => 
-                field.addEventListener("input", onFieldInput)
-            );
-
-            function onFieldInput(e) {
-                validateField(e.target);
-            }
-
-            function validateField(field) {
-                field.setCustomValidity("");
-
-                if (!field.checkValidity()) {
-                    switch (field.id) {
-                        case "name":
-                            field.setCustomValidity("Please enter your name.");
-                            break;
-                        case "email":
-                            field.setCustomValidity("Please enter a valid email address.");
-                            break;
-                    }
-                    return false;
+            function validateNameInput(){
+                nameInput.setCustomValidity('');
+                if(!nameInput.checkValidity()){
+                    nameInput.setCustomValidity('Please enter a valid name (1-75 characters).');
                 }
-                return true;
             }
 
-        });
-    </script>
 
+            function validateEmailInput(){
+                emailInput.setCustomValidity('');
+                if(!emailInput.checkValidity()){
+                    emailInput.setCustomValidity('Please enter a valid email address (1-254 characters).');
+                }
+            }
+
+        </script>
+    </body>
 </html>
