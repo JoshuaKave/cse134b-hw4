@@ -54,10 +54,12 @@
                 }
 
                 if (!nameRegex.test(nameInput.value)) {
+                    errorMessageOutput.textContent = 'Removed invalid character';
                     nameInput.value = nameInput.value.replace(/[^\p{L} .'\-]/gu, '');
                     nameInput.classList.add('flash');
                     setTimeout(() => { nameInput.classList.remove('flash'); }, 400);
                     nameInput.setCustomValidity('');
+                    setTimeout(() => { errorMessageOutput.textContent = ''; }, 1000);
                 }
             }
 
@@ -77,10 +79,12 @@
                 }
 
                 if (!phoneRegex.test(phoneInput.value)) {
+                    errorMessageOutput.textContent = 'Removed invalid character';
                     phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '');
                     phoneInput.classList.add('flash');
                     setTimeout(() => { phoneInput.classList.remove('flash'); }, 400);
                     phoneInput.setCustomValidity('');
+                    setTimeout(() => { errorMessageOutput.textContent = ''; }, 1000);
                 }
             }
 
