@@ -1,11 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
-*{
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0; /*might change later*/
-    overscroll-behavior: none;
-
+:root {
     --color-soil: #3d2817;
     --color-bark: #5c4033;
     --color-moss: #4a7c59;
@@ -19,6 +14,26 @@
 
     --font-heading: 'Crimson Pro', sans-serif;
     --font-body: 'Inter', sans-serif;
+}
+
+:root.night-mode {
+    --color-soil: #e8f4f8;
+    --color-bark: #c9cba3;
+    --color-moss: #90ea2f;
+    --color-leaf: #ddf830;
+    --color-bamboo: #a2ab00;
+    --color-stone: #b8b8a6;
+    --color-sand: #2a2a1f;
+    --color-water: #203539;
+    --color-sky: #1a1a15;
+    --color-accent: #a8895a;
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0; /*might change later*/
+    overscroll-behavior: none;
 }
 
 body{
@@ -85,6 +100,32 @@ header{
         }
     }
 }
+
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--color-sand, #f4f1de);
+    border-radius: 1.5rem;
+    min-width: 4.5rem;
+    height: 2.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 350ms;
+    padding: 0 1rem;
+    margin-left: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-sand, #f4f1de);
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
 
 main{
     flex: 1;
@@ -416,6 +457,15 @@ iframe{
                 border-radius: 0.5rem;
             }
         }
+    }
+
+    .theme-toggle {
+        min-width: 3rem;
+        height: 1.75rem;
+        font-size: 0.65rem;
+        padding: 0 0.5rem;
+        margin-left: 0.5rem;
+        border-radius: 1rem;
     }
 }
 
