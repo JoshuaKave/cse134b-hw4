@@ -20,11 +20,11 @@
     <body>
         <form action="https://www.httpbin.org/post" method="post" id="contact-form">
             <label for="name">Name<span class="required">*</span></label>
-            <input type="text" id="name" name="name" minlength="1" maxlength="75" pattern="^[\p{L}][\p{L} .'\-]*[\p{L}.]$" required>
+            <input type="text" id="name" name="name" minlength="1" maxlength="75" pattern="^[\p{L} .'\-]+$" required>
             <label for="email">Email<span class="required">*</span></label>
             <input type="email" id="email" name="email" minlength="1" maxlength="254" required>
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" minlength="1" maxlength="20" pattern="[0-9]" required>
+            <label for="phone">Phone Number (no dashes)<span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" minlength="1" maxlength="20" pattern="^[0-9]{1,20}$" required>
             <label for="comments">Comments</label>
             <textarea id="comments" name="comments" maxlength="2000"></textarea>
             <input name="possible_bot" type="hidden" value="true">
@@ -39,14 +39,25 @@
             let infoMessageOutput = form.querySelector('.info-message');
             let nameInput = document.getElementById('name');
             let emailInput = document.getElementById('email');
+            let phoneInput = document.getElementById('phone');
+            let nameRegex = new RegExp("^[\\p{L} .'-]+$","u");
+            let phoneRegex = new RegExp("^[0-9]+$");
 
             nameInput.addEventListener('input', validateNameInput);
             emailInput.addEventListener('input', validateEmailInput);
+            phoneInput.addEventListener('input', validatePhoneInput);
 
             function validateNameInput(){
                 nameInput.setCustomValidity('');
                 if(!nameInput.checkValidity()){
                     nameInput.setCustomValidity('Please enter a valid name (1-75 characters).');
+                }
+
+                if (!nameRegex.test(nameInput.value)) {
+                    nameInput.value = nameInput.value.replace(/[^\p{L} .'\-]/gu, '');
+                    nameInput.classList.add('flash');
+                    setTimeout(() => { nameInput.classList.remove('flash'); }, 400);
+                    nameInput.setCustomValidity('');
                 }
             }
 
@@ -55,6 +66,21 @@
                 emailInput.setCustomValidity('');
                 if(!emailInput.checkValidity()){
                     emailInput.setCustomValidity('Please enter a valid email address (1-254 characters).');
+                }
+
+            }
+
+            function validatePhoneInput(){
+                phoneInput.setCustomValidity('');
+                if(!phoneInput.checkValidity()){
+                    phoneInput.setCustomValidity('Please enter a valid phone number (numbers only, 1-20 characters).');
+                }
+
+                if (!phoneRegex.test(phoneInput.value)) {
+                    phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '');
+                    phoneInput.classList.add('flash');
+                    setTimeout(() => { phoneInput.classList.remove('flash'); }, 400);
+                    phoneInput.setCustomValidity('');
                 }
             }
 
