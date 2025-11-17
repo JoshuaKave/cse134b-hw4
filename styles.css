@@ -112,7 +112,7 @@ header{
     transition: all 350ms;
     padding: 0 1rem;
     margin-left: 1rem;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     color: var(--color-sand, #f4f1de);
@@ -124,6 +124,10 @@ header{
     &:active {
         transform: scale(0.98);
     }
+}
+
+.js-enabled .theme-toggle {
+    display: flex;
 }
 
 
