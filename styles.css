@@ -267,7 +267,7 @@ article{
 
 form{
   margin: 0 auto;
-  max-width:750px;
+  max-width: 750px;
   display: flex;
   flex-direction: column;
   min-width: 300px;
@@ -298,8 +298,11 @@ form label span.required {
     color:red;
 }
 
-form output{
-  max-width: 100%;
+form output {
+  text-align: center;
+  width: 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 form textarea{
