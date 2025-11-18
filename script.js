@@ -31,6 +31,13 @@ emailInput.addEventListener('input', emailReset);
 
 submitButton.addEventListener('click', submitErrors);
 
+nameInput.addEventListener('focus', checkEmptyField);
+emailInput.addEventListener('focus', checkEmptyField);
+phoneInput.addEventListener('focus', checkEmptyField);
+nameInput.addEventListener('blur', clearInfoIfNoComments);
+emailInput.addEventListener('blur', clearInfoIfNoComments);
+phoneInput.addEventListener('blur', clearInfoIfNoComments);
+
 const COMMENTS_MAX = commentsInput.maxLength;
 
 const COMMENT_MILESTONES = [
@@ -139,6 +146,27 @@ function updateCommentsCounter() {
     console.log(milestoneMessage);
 
     infoMessageOutput.textContent = milestoneMessage;
+}
+
+function checkEmptyField(event) {
+    const field = event.target;
+    if (field.value.trim() === '') {
+        let instruction = '';
+        if (field === nameInput) {
+            instruction = 'Please enter your full name (at least 3 characters).';
+        } else if (field === emailInput) {
+            instruction = 'Please enter a valid email address.';
+        } else if (field === phoneInput) {
+            instruction = 'Please enter your phone number (digits only, no dashes).';
+        }
+        infoMessageOutput.textContent = instruction;
+    }
+}
+
+function clearInfoIfNoComments(event) {
+    if (commentsInput.value.length === 0 || commentsInput.value.length < 50) {
+        infoMessageOutput.textContent = '';
+    }
 }
 
 updateCommentsCounter();
